@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>集團輿情駕駛艙</title>
+<meta name="description" content="冠德建設、根基營造、環球購物中心輿情監測：健康燈號、近7日聲量趨勢、訊息清單與AI每日簡報。">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0a84ff">
+<style>
+:root{
+  --bg:#f2f2f7; --card:rgba(255,255,255,.72); --card-solid:#fff;
+  --text:#1c1c1e; --muted:#6e6e73; --border:rgba(60,60,67,.14);
+  --accent:#0a84ff; --green:#30d158; --yellow:#ffd60a; --red:#ff453a;
+  --pos:#30d158; --neg:#ff453a; --neu:#8e8e93; --shadow:0 8px 30px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#000; --card:rgba(28,28,30,.72); --card-solid:#1c1c1e;
+    --text:#f5f5f7; --muted:#98989f; --border:rgba(84,84,88,.4);
+    --shadow:0 8px 30px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header{padding:12px 4px 4px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.updated{margin-top:10px;display:inline-block;background:var(--card);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:999px;
+  padding:6px 14px;font-size:13px;color:var(--muted)}
+.card{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);border-radius:20px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 12px}
+.health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.company{background:var(--card-solid);border:1px solid var(--border);border-radius:16px;padding:16px}
+.company .name{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.green{background:var(--green)} .dot.yellow{background:var(--yellow)} .dot.red{background:var(--red)}
+.score{font-size:34px;font-weight:800;margin:6px 0 2px}
+.score small{font-size:14px;color:var(--muted);font-weight:500}
+.counts{color:var(--muted);font-size:14px}
+.counts b{color:var(--text)}
+.level{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  background:rgba(10,132,255,.14);color:var(--accent)}
+.level.report{background:rgba(255,214,10,.22);color:#b58900}
+.level.crisis{background:rgba(255,69,58,.16);color:var(--red)}
+@media (prefers-color-scheme: dark){ .level.report{color:var(--yellow)} }
+.headline{font-size:17px;font-weight:700;margin:10px 0 6px}
+pre{white-space:pre-wrap;font-family:inherit;margin:8px 0;font-size:15px}
+.trend{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:8px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars{display:flex;align-items:flex-end;gap:3px;height:100px}
+.bar{width:12px;border-radius:4px 4px 0 0;min-height:2px}
+.bar.pos{background:var(--pos)} .bar.neg{background:var(--neg)} .bar.neu{background:var(--neu)}
+.day .lbl{font-size:12px;color:var(--muted)}
+.day .num{font-size:12px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:10px}
+.legend span{margin-right:14px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--border);background:var(--card-solid);color:var(--text);
+  border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.item{border-top:1px solid var(--border);padding:14px 2px}
+.item:first-of-type{border-top:none}
+.item .meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.tag.major{background:rgba(255,69,58,.14);color:var(--red)}
+.tag.positive{background:rgba(48,209,88,.15);color:#1d9e4b}
+.tag.negative{background:rgba(255,69,58,.14);color:var(--red)}
+.tag.neutral{background:rgba(142,142,147,.18);color:var(--muted)}
+@media (prefers-color-scheme: dark){ .tag.positive{color:var(--green)} }
+.item a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
+.item a:hover{color:var(--accent);text-decoration:underline}
+.item .summary{color:var(--muted);font-size:14px;margin-top:3px}
+.empty{color:var(--muted);padding:18px 2px;font-size:14px}
+footer{color:var(--muted);font-size:13px;margin-top:20px;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>集團輿情駕駛艙</h1>
+    <p class="sub">冠德建設・根基營造・環球購物中心</p>
+    <span class="updated" id="updated">資料載入中…</span>
+  </header>
+
+  <section class="card">
+    <h2>健康燈號</h2>
+    <div class="health-grid" id="health"></div>
+  </section>
+
+  <section class="card">
+    <h2>今日 AI 簡報</h2>
+    <div id="briefing"></div>
+  </section>
+
+  <section class="card">
+    <h2>近 7 日聲量趨勢</h2>
+    <div class="trend" id="trend"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--pos)"></i>正面</span>
+      <span><i class="sw" style="background:var(--neg)"></i>負面</span>
+      <span><i class="sw" style="background:var(--neu)"></i>中立</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>訊息清單</h2>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="positive">正面</button>
+      <button class="tab" data-filter="negative">負面</button>
+      <button class="tab" data-filter="neutral">中立</button>
+      <button class="tab" data-filter="all">全部</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <footer>
+    口徑說明：監測範圍為台北時間滾動最近 7 日（含今天），
+    篩選與排序一律以報導日期為準，不用收錄日期；
+    查不到報導日期的訊息不列入監測。
+    社群貼文為公開討論，未經證實，不代表事實。
+    本頁為靜態快照，資料更新時間見頁首標示。
+  </footer>
+</div>
+
+<script>
+const SENT = {positive:'正面', negative:'負面', neutral:'中立'};
+const LIGHT = {green:'綠燈', yellow:'黃燈', red:'紅燈'};
+let mentions = [];
+
+function fmtDate(d){ const p=d.split('-'); return Number(p[1])+'/'+Number(p[2]); }
+
+function renderList(filter){
+  const el = document.getElementById('list');
+  const items = mentions.filter(m => filter==='all' || m.sentiment===filter);
+  if(!items.length){ el.innerHTML = '<div class="empty">此分類近 7 日無訊息。</div>'; return; }
+  el.innerHTML = items.map(m => `
+    <div class="item">
+      <div class="meta">
+        <span>${m.companyName}</span><span>報導 ${fmtDate(m.date)}</span>
+        <span class="tag ${m.sentiment}">${SENT[m.sentiment]}</span>
+        ${m.isMajor ? '<span class="tag major">重大</span>' : ''}
+        <span>${m.sourceDomain}${m.sourceType==='social' ? '（社群，未經證實）' : ''}</span>
+      </div>
+      <div style="margin-top:5px"><a href="${m.url}" target="_blank" rel="noopener noreferrer">${m.title}</a></div>
+      <div class="summary">${m.summary || ''}</div>
+    </div>`).join('');
+}
+
+fetch('data.json', {cache:'no-cache'})
+  .then(r => r.json())
+  .then(d => {
+    const t = new Date(d.updatedAt);
+    document.getElementById('updated').textContent =
+      '資料截至 ' + t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) + '（台北時間）';
+
+    document.getElementById('health').innerHTML = d.health.map(h => `
+      <div class="company">
+        <div class="name"><span class="dot ${h.light}"></span>${h.name}・${LIGHT[h.light]}</div>
+        <div class="score">${h.score}<small> 分</small></div>
+        <div class="counts">正面 <b>${h.positive}</b>・負面 <b>${h.negative}</b>・中立 <b>${h.neutral}</b>（近 7 日共 ${h.total} 則）</div>
+      </div>`).join('');
+
+    const b = d.briefing;
+    document.getElementById('briefing').innerHTML = `
+      <span class="level ${b.level}">危機分級：${b.levelLabel}</span>
+      <div class="headline">${b.headline}</div>
+      <pre>${b.summary}</pre>
+      <h2 style="margin-top:14px">建議動作</h2>
+      <pre>${b.recommendedAction}</pre>`;
+
+    const max = Math.max(1, ...d.trend.map(x => Math.max(x.positive, x.negative, x.neutral)));
+    document.getElementById('trend').innerHTML = d.trend.map(x => {
+      const total = x.positive + x.negative + x.neutral;
+      const h = v => Math.max(2, Math.round(v / max * 100));
+      return `<div class="day">
+        <div class="num">${total} 則</div>
+        <div class="bars">
+          <div class="bar pos" style="height:${h(x.positive)}px" title="正面 ${x.positive}"></div>
+          <div class="bar neg" style="height:${h(x.negative)}px" title="負面 ${x.negative}"></div>
+          <div class="bar neu" style="height:${h(x.neutral)}px" title="中立 ${x.neutral}"></div>
+        </div>
+        <div class="lbl">${fmtDate(x.date)}</div>
+      </div>`;
+    }).join('');
+
+    mentions = d.mentions;
+    renderList('positive');
+  })
+  .catch(() => {
+    document.getElementById('updated').textContent = '資料載入失敗，請稍後重新整理。';
+  });
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderList(btn.dataset.filter);
+});
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
