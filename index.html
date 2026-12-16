@@ -37,22 +37,26 @@ h1{font-size:15px;font-weight:600;color:var(--muted);margin:0;letter-spacing:.06
   padding:18px 14px;text-align:center}
 .dot{width:18px;height:18px;border-radius:50%;margin:0 auto 10px}
 .dot.green{background:var(--green)} .dot.yellow{background:var(--yellow)} .dot.red{background:var(--red)}
-.company .name{font-size:14px;font-weight:600}
+.company .name{font-size:14px;font-weight:600;white-space:nowrap}
+.company .short{display:none}
 .score{font-size:40px;font-weight:800;line-height:1.15;margin-top:4px}
 .counts{font-size:12px;color:var(--muted);margin-top:4px}
 @media (max-width:560px){
   .conclusion{font-size:23px}
   .company{padding:14px 6px}
   .company .name{font-size:13px}
+  .company .full{display:none}
+  .company .short{display:inline}
   .score{font-size:32px}
 }
 .level{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;
   background:rgba(10,132,255,.13);color:var(--accent)}
 .level.crisis{background:rgba(255,69,58,.15);color:var(--red)}
 .level.observe{background:var(--seg);color:var(--muted)}
-.headline{font-size:17px;font-weight:700;line-height:1.5;margin:10px 0 6px}
-.brief{font-size:15px;line-height:1.65;color:var(--text);margin:0;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.brief-head{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brief-head h2{margin:0}
+.brief-head .chev{margin-left:auto;color:var(--muted);font-size:13px}
+.brief{display:none;font-size:15px;line-height:1.65;color:var(--text);margin:14px 0 0;white-space:pre-line}
 .brief.open{display:block}
 .more{background:none;border:none;color:var(--accent);font-size:14px;font-weight:600;
   padding:8px 0 0;cursor:pointer;font-family:inherit}
@@ -99,7 +103,6 @@ details p{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0}
   </section>
 
   <section class="card">
-    <h2>今日簡報</h2>
     <div id="briefing"></div>
   </section>
 
@@ -162,17 +165,19 @@ fetch('data.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   document.getElementById('health').innerHTML = d.health.map(h => `
     <div class="company">
       <div class="dot ${h.light}"></div>
-      <div class="name">${esc(h.name)}</div>
+      <div class="name"><span class="full">${esc(h.name)}</span><span class="short">${esc(h.shortName||h.name)}</span></div>
       <div class="score">${h.score}</div>
       <div class="counts">正 ${h.positive}・負 ${h.negative}・中 ${h.neutral}</div>
     </div>`).join('');
 
   const b = d.briefing;
   document.getElementById('briefing').innerHTML = `
-    <span class="level ${b.level}">${esc(b.levelLabel)}</span>
-    <div class="headline">${esc(b.headline)}</div>
-    <p class="brief" id="brief">${esc(b.summary).replace(/\n+/g,' ')}</p>
-    <button class="more" onclick="const p=document.getElementById('brief');p.classList.toggle('open');this.textContent=p.classList.contains('open')?'收起':'展開'">展開</button>`;
+    <div class="brief-head" onclick="const p=document.getElementById('brief');p.classList.toggle('open');document.getElementById('chev').textContent=p.classList.contains('open')?'收起':'展開'">
+      <h2>今日簡報</h2>
+      <span class="level ${b.level}">${esc(b.levelLabel)}</span>
+      <span class="chev" id="chev">展開</span>
+    </div>
+    <p class="brief" id="brief">${esc(b.summary)}</p>`;
 
   const max = Math.max(1, ...d.trend.map(x => Math.max(x.positive, x.negative, x.neutral)));
   document.getElementById('trend').innerHTML = d.trend.map(x => {
