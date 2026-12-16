@@ -45,9 +45,15 @@ h1{font-size:28px;margin:0 0 4px;letter-spacing:.02em}
 .counts b{color:var(--text)}
 .level{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;
   background:rgba(10,132,255,.14);color:var(--accent)}
-.level.report{background:rgba(255,214,10,.22);color:#b58900}
+.level.report{background:rgba(10,132,255,.14);color:var(--accent)}
+.level.report.negative{background:rgba(255,159,10,.2);color:#b25e00}
 .level.crisis{background:rgba(255,69,58,.16);color:var(--red)}
-@media (prefers-color-scheme: dark){ .level.report{color:var(--yellow)} }
+.level-def{color:var(--muted);font-size:13px;margin-left:8px}
+.conclusion{font-size:17px;font-weight:700;margin:8px 0 2px}
+.fresh-ok{color:#1d9e4b}.fresh-stale{color:#b25e00;font-weight:700}
+.caliber{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5}
+.filter-status{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+.subtitle{color:var(--muted);font-size:13px;margin:-6px 0 12px}
 .headline{font-size:17px;font-weight:700;margin:10px 0 6px}
 pre{white-space:pre-wrap;font-family:inherit;margin:8px 0;font-size:15px}
 .trend{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:8px}
@@ -68,7 +74,9 @@ pre{white-space:pre-wrap;font-family:inherit;margin:8px 0;font-size:15px}
 .item:first-of-type{border-top:none}
 .item .meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tag{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.tag.major{background:rgba(255,69,58,.14);color:var(--red)}
+.tag.major-positive{background:rgba(10,132,255,.15);color:var(--accent)}
+.tag.major-negative{background:rgba(255,69,58,.16);color:var(--red)}
+.tag.major-neutral{background:rgba(255,159,10,.18);color:#b25e00}
 .tag.positive{background:rgba(48,209,88,.15);color:#1d9e4b}
 .tag.negative{background:rgba(255,69,58,.14);color:var(--red)}
 .tag.neutral{background:rgba(142,142,147,.18);color:var(--muted)}
@@ -84,8 +92,10 @@ footer{color:var(--muted);font-size:13px;margin-top:20px;padding:0 4px}
 <div class="wrap">
   <header>
     <h1>集團輿情駕駛艙</h1>
+    <p class="conclusion" id="conclusion">載入今日結論中…</p>
     <p class="sub">冠德建設・根基營造・環球購物中心</p>
     <span class="updated" id="updated">資料載入中…</span>
+    <p class="sub" style="margin-top:8px">本頁為靜態快照，無即時更新功能；資料每日 08:00、15:00、18:00、21:00 更新後推送，重大消息另行通知。</p>
   </header>
 
   <section class="card">
@@ -100,6 +110,7 @@ footer{color:var(--muted);font-size:13px;margin-top:20px;padding:0 4px}
 
   <section class="card">
     <h2>近 7 日聲量趨勢</h2>
+    <p class="subtitle">滾動最近 7 日（含今天）每日則數，以報導日期為準；<span id="trend-note"></span></p>
     <div class="trend" id="trend"></div>
     <div class="legend">
       <span><i class="sw" style="background:var(--pos)"></i>正面</span>
@@ -110,12 +121,14 @@ footer{color:var(--muted);font-size:13px;margin-top:20px;padding:0 4px}
 
   <section class="card">
     <h2>訊息清單</h2>
+    <p class="subtitle">預設全部，負面與重大訊息優先排序；公開版僅列媒體報導，未證實社群訊息不列入。</p>
     <div class="tabs" id="tabs">
-      <button class="tab active" data-filter="positive">正面</button>
+      <button class="tab active" data-filter="all">全部</button>
       <button class="tab" data-filter="negative">負面</button>
+      <button class="tab" data-filter="positive">正面</button>
       <button class="tab" data-filter="neutral">中立</button>
-      <button class="tab" data-filter="all">全部</button>
     </div>
+    <p class="filter-status" id="filter-status"></p>
     <div id="list"></div>
   </section>
 
@@ -123,8 +136,10 @@ footer{color:var(--muted);font-size:13px;margin-top:20px;padding:0 4px}
     口徑說明：監測範圍為台北時間滾動最近 7 日（含今天），
     篩選與排序一律以報導日期為準，不用收錄日期；
     查不到報導日期的訊息不列入監測。
-    社群貼文為公開討論，未經證實，不代表事實。
-    本頁為靜態快照，資料更新時間見頁首標示。
+    健康分數基準 80 分，正面每則 +2 分、負面每則 −10 分，75 分以上為綠燈。
+    資料每日 08:00、15:00、18:00、21:00 更新；
+    本頁為靜態快照，資料截至時間見頁首，超過 6 小時未更新會標示提醒。
+    公開版僅呈現燈號、事件與來源，內部判讀與建議動作不在此公開。
   </footer>
 </div>
 
@@ -137,14 +152,18 @@ function fmtDate(d){ const p=d.split('-'); return Number(p[1])+'/'+Number(p[2]);
 
 function renderList(filter){
   const el = document.getElementById('list');
-  const items = mentions.filter(m => filter==='all' || m.sentiment===filter);
+  const rank = m => (m.sentiment==='negative'?0:m.isMajor?1:2);
+  const items = mentions.filter(m => filter==='all' || m.sentiment===filter)
+    .slice().sort((a,b)=> rank(a)-rank(b) || b.date.localeCompare(a.date));
+  document.getElementById('filter-status').textContent =
+    '目前篩選：' + (filter==='all'?'全部':SENT[filter]) + '，共 ' + items.length + ' 則（負面與重大優先）';
   if(!items.length){ el.innerHTML = '<div class="empty">此分類近 7 日無訊息。</div>'; return; }
   el.innerHTML = items.map(m => `
     <div class="item">
       <div class="meta">
         <span>${m.companyName}</span><span>報導 ${fmtDate(m.date)}</span>
         <span class="tag ${m.sentiment}">${SENT[m.sentiment]}</span>
-        ${m.isMajor ? '<span class="tag major">重大</span>' : ''}
+        ${m.isMajor ? `<span class="tag major-${m.sentiment}">${m.sentiment==='negative'?'負面重大':m.sentiment==='positive'?'正面重大':'重大'}</span>` : ''}
         <span>${m.sourceDomain}${m.sourceType==='social' ? '（社群，未經證實）' : ''}</span>
       </div>
       <div style="margin-top:5px"><a href="${m.url}" target="_blank" rel="noopener noreferrer">${m.title}</a></div>
@@ -156,24 +175,33 @@ fetch('data.json', {cache:'no-cache'})
   .then(r => r.json())
   .then(d => {
     const t = new Date(d.updatedAt);
-    document.getElementById('updated').textContent =
-      '資料截至 ' + t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) + '（台北時間）';
+    const ageH = (Date.now() - t.getTime()) / 3600000;
+    const upd = document.getElementById('updated');
+    upd.innerHTML = '資料截至 ' + t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) + '（台北時間）' +
+      (ageH > 6 ? ' <span class="fresh-stale">・已超過 6 小時未更新</span>' : ' <span class="fresh-ok">・資料新鮮</span>');
+    document.getElementById('conclusion').textContent =
+      (d.conclusion || '集團輿情') + '・更新於 ' +
+      t.toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false});
 
     document.getElementById('health').innerHTML = d.health.map(h => `
       <div class="company">
         <div class="name"><span class="dot ${h.light}"></span>${h.name}・${LIGHT[h.light]}</div>
         <div class="score">${h.score}<small> 分</small></div>
         <div class="counts">正面 <b>${h.positive}</b>・負面 <b>${h.negative}</b>・中立 <b>${h.neutral}</b>（近 7 日共 ${h.total} 則）</div>
+        <div class="caliber">分數口徑：基準 80 分，正面 +2／則、負面 −10／則，75 分以上綠燈。${h.total<5?'樣本少，僅供參考。':''}</div>
       </div>`).join('');
 
     const b = d.briefing;
+    const hasMajorNeg = d.mentions.some(m=>m.isMajor && m.sentiment==='negative');
+    const levelCls = b.level + (b.level==='report' && hasMajorNeg ? ' negative' : '');
+    const levelDef = {observe:'觀察：無重大消息', report:'通報：有重大消息（含正面）', crisis:'危機：重大負面需立即處理'}[b.level] || '';
     document.getElementById('briefing').innerHTML = `
-      <span class="level ${b.level}">危機分級：${b.levelLabel}</span>
+      <span class="level ${levelCls}">分級：${b.levelLabel}</span><span class="level-def">${levelDef}</span>
       <div class="headline">${b.headline}</div>
-      <pre>${b.summary}</pre>
-      <h2 style="margin-top:14px">建議動作</h2>
-      <pre>${b.recommendedAction}</pre>`;
+      <pre>${b.summary}</pre>`;
 
+    const negTotal = d.trend.reduce((s,x)=>s+x.negative,0);
+    document.getElementById('trend-note').textContent = negTotal===0 ? '近 7 日無負評。' : '近 7 日負評共 '+negTotal+' 則。';
     const max = Math.max(1, ...d.trend.map(x => Math.max(x.positive, x.negative, x.neutral)));
     document.getElementById('trend').innerHTML = d.trend.map(x => {
       const total = x.positive + x.negative + x.neutral;
@@ -190,7 +218,7 @@ fetch('data.json', {cache:'no-cache'})
     }).join('');
 
     mentions = d.mentions;
-    renderList('positive');
+    renderList('all');
   })
   .catch(() => {
     document.getElementById('updated').textContent = '資料載入失敗，請稍後重新整理。';
