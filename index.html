@@ -4,237 +4,201 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>集團輿情駕駛艙</title>
-<meta name="description" content="冠德建設、根基營造、環球購物中心輿情監測：健康燈號、近7日聲量趨勢、訊息清單與AI每日簡報。">
+<meta name="description" content="冠德建設、根基營造、環球購物中心輿情監測。">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="theme-color" content="#0a84ff">
 <style>
 :root{
-  --bg:#f2f2f7; --card:rgba(255,255,255,.72); --card-solid:#fff;
-  --text:#1c1c1e; --muted:#6e6e73; --border:rgba(60,60,67,.14);
-  --accent:#0a84ff; --green:#30d158; --yellow:#ffd60a; --red:#ff453a;
-  --pos:#30d158; --neg:#ff453a; --neu:#8e8e93; --shadow:0 8px 30px rgba(0,0,0,.08);
+  --bg:#f2f2f7; --card:rgba(255,255,255,.78); --solid:#fff;
+  --text:#1c1c1e; --muted:#8e8e93; --border:rgba(60,60,67,.12);
+  --accent:#0a84ff; --green:#30d158; --yellow:#ff9f0a; --red:#ff453a;
+  --neu:#c7c7cc; --seg:rgba(118,118,128,.12); --shadow:0 6px 24px rgba(0,0,0,.06);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#000; --card:rgba(28,28,30,.72); --card-solid:#1c1c1e;
-    --text:#f5f5f7; --muted:#98989f; --border:rgba(84,84,88,.4);
-    --shadow:0 8px 30px rgba(0,0,0,.5); }
+  :root{ --bg:#000; --card:rgba(28,28,30,.78); --solid:#1c1c1e;
+    --text:#f5f5f7; --muted:#98989f; --border:rgba(84,84,88,.35);
+    --neu:#48484a; --seg:rgba(118,118,128,.24); --shadow:none; }
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
-header{padding:12px 4px 4px}
-h1{font-size:28px;margin:0 0 4px;letter-spacing:.02em}
-.sub{color:var(--muted);font-size:14px;margin:0}
-.updated{margin-top:10px;display:inline-block;background:var(--card);backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:999px;
-  padding:6px 14px;font-size:13px;color:var(--muted)}
+  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 40px}
+header{padding:0 4px}
+h1{font-size:15px;font-weight:600;color:var(--muted);margin:0;letter-spacing:.06em}
+.conclusion{font-size:27px;font-weight:800;line-height:1.35;margin:8px 0 6px;letter-spacing:.01em}
+.updated{font-size:13px;color:var(--muted);margin:0}
 .card{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid var(--border);border-radius:20px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
-.card h2{font-size:17px;margin:0 0 12px}
-.health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.company{background:var(--card-solid);border:1px solid var(--border);border-radius:16px;padding:16px}
-.company .name{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
+  border:1px solid var(--border);border-radius:22px;padding:20px;margin-top:14px;box-shadow:var(--shadow)}
+.card h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 14px;letter-spacing:.08em}
+.health{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.company{background:var(--solid);border:1px solid var(--border);border-radius:18px;
+  padding:18px 14px;text-align:center}
+.dot{width:18px;height:18px;border-radius:50%;margin:0 auto 10px}
 .dot.green{background:var(--green)} .dot.yellow{background:var(--yellow)} .dot.red{background:var(--red)}
-.score{font-size:34px;font-weight:800;margin:6px 0 2px}
-.score small{font-size:14px;color:var(--muted);font-weight:500}
-.counts{color:var(--muted);font-size:14px}
-.counts b{color:var(--text)}
-.level{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;
-  background:rgba(10,132,255,.14);color:var(--accent)}
-.level.report{background:rgba(10,132,255,.14);color:var(--accent)}
-.level.report.negative{background:rgba(255,159,10,.2);color:#b25e00}
-.level.crisis{background:rgba(255,69,58,.16);color:var(--red)}
-.level-def{color:var(--muted);font-size:13px;margin-left:8px}
-.conclusion{font-size:17px;font-weight:700;margin:8px 0 2px}
-.fresh-ok{color:#1d9e4b}.fresh-stale{color:#b25e00;font-weight:700}
-.caliber{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5}
-.filter-status{color:var(--muted);font-size:13px;margin:-4px 0 10px}
-.subtitle{color:var(--muted);font-size:13px;margin:-6px 0 12px}
-.headline{font-size:17px;font-weight:700;margin:10px 0 6px}
-pre{white-space:pre-wrap;font-family:inherit;margin:8px 0;font-size:15px}
-.trend{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:8px}
-.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bars{display:flex;align-items:flex-end;gap:3px;height:100px}
-.bar{width:12px;border-radius:4px 4px 0 0;min-height:2px}
-.bar.pos{background:var(--pos)} .bar.neg{background:var(--neg)} .bar.neu{background:var(--neu)}
-.day .lbl{font-size:12px;color:var(--muted)}
-.day .num{font-size:12px;color:var(--muted)}
-.legend{font-size:13px;color:var(--muted);margin-top:10px}
+.company .name{font-size:14px;font-weight:600}
+.score{font-size:40px;font-weight:800;line-height:1.15;margin-top:4px}
+.counts{font-size:12px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){
+  .conclusion{font-size:23px}
+  .company{padding:14px 6px}
+  .company .name{font-size:13px}
+  .score{font-size:32px}
+}
+.level{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  background:rgba(10,132,255,.13);color:var(--accent)}
+.level.crisis{background:rgba(255,69,58,.15);color:var(--red)}
+.level.observe{background:var(--seg);color:var(--muted)}
+.headline{font-size:17px;font-weight:700;line-height:1.5;margin:10px 0 6px}
+.brief{font-size:15px;line-height:1.65;color:var(--text);margin:0;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.brief.open{display:block}
+.more{background:none;border:none;color:var(--accent);font-size:14px;font-weight:600;
+  padding:8px 0 0;cursor:pointer;font-family:inherit}
+.trend{display:flex;align-items:flex-end;gap:8px;height:120px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bars{display:flex;align-items:flex-end;gap:3px;height:88px}
+.bar{width:11px;border-radius:4px 4px 0 0;min-height:2px}
+.bar.pos{background:var(--green)} .bar.neg{background:var(--red)} .bar.neu{background:var(--neu)}
+.day .lbl{font-size:11px;color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);margin-top:12px}
 .legend span{margin-right:14px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{border:1px solid var(--border);background:var(--card-solid);color:var(--text);
-  border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;font-family:inherit}
-.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.item{border-top:1px solid var(--border);padding:14px 2px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.seg{display:flex;background:var(--seg);border-radius:11px;padding:3px;margin-bottom:6px}
+.seg button{flex:1;border:none;background:none;color:var(--text);font-family:inherit;
+  font-size:14px;font-weight:500;padding:7px 0;border-radius:8px;cursor:pointer}
+.seg button.active{background:var(--solid);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.item{border-top:1px solid var(--border);padding:13px 2px;cursor:pointer}
 .item:first-of-type{border-top:none}
-.item .meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tag{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.tag.major-positive{background:rgba(10,132,255,.15);color:var(--accent)}
-.tag.major-negative{background:rgba(255,69,58,.16);color:var(--red)}
-.tag.major-neutral{background:rgba(255,159,10,.18);color:#b25e00}
-.tag.positive{background:rgba(48,209,88,.15);color:#1d9e4b}
-.tag.negative{background:rgba(255,69,58,.14);color:var(--red)}
-.tag.neutral{background:rgba(142,142,147,.18);color:var(--muted)}
-@media (prefers-color-scheme: dark){ .tag.positive{color:var(--green)} }
-.item a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
-.item a:hover{color:var(--accent);text-decoration:underline}
-.item .summary{color:var(--muted);font-size:14px;margin-top:3px}
-.empty{color:var(--muted);padding:18px 2px;font-size:14px}
-footer{color:var(--muted);font-size:13px;margin-top:20px;padding:0 4px}
+.item .t{font-size:15px;font-weight:600;line-height:1.5}
+.item .m{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tag{padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.tag.mp{background:rgba(10,132,255,.13);color:var(--accent)}
+.tag.mn{background:rgba(255,69,58,.15);color:var(--red)}
+.item .s{display:none;font-size:14px;color:var(--muted);line-height:1.6;margin-top:8px}
+.item.open .s{display:block}
+.item .s a{color:var(--accent);text-decoration:none;font-weight:600}
+.empty{color:var(--muted);padding:16px 2px;font-size:14px}
+details{margin-top:18px;padding:0 4px}
+summary{font-size:13px;color:var(--muted);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>集團輿情駕駛艙</h1>
-    <p class="conclusion" id="conclusion">載入今日結論中…</p>
-    <p class="sub">冠德建設・根基營造・環球購物中心</p>
-    <span class="updated" id="updated">資料載入中…</span>
-    <p class="sub" style="margin-top:8px">本頁為靜態快照，無即時更新功能；資料每日 08:00、15:00、18:00、21:00 更新後推送，重大消息另行通知。</p>
+    <p class="conclusion" id="conclusion">載入中…</p>
+    <p class="updated" id="updated"></p>
   </header>
 
   <section class="card">
-    <h2>健康燈號</h2>
-    <div class="health-grid" id="health"></div>
+    <div class="health" id="health"></div>
   </section>
 
   <section class="card">
-    <h2>今日 AI 簡報</h2>
+    <h2>今日簡報</h2>
     <div id="briefing"></div>
   </section>
 
   <section class="card">
-    <h2>近 7 日聲量趨勢</h2>
-    <p class="subtitle">滾動最近 7 日（含今天）每日則數，以報導日期為準；<span id="trend-note"></span></p>
+    <h2>近 7 日聲量</h2>
     <div class="trend" id="trend"></div>
     <div class="legend">
-      <span><i class="sw" style="background:var(--pos)"></i>正面</span>
-      <span><i class="sw" style="background:var(--neg)"></i>負面</span>
+      <span><i class="sw" style="background:var(--green)"></i>正面</span>
+      <span><i class="sw" style="background:var(--red)"></i>負面</span>
       <span><i class="sw" style="background:var(--neu)"></i>中立</span>
     </div>
   </section>
 
   <section class="card">
-    <h2>訊息清單</h2>
-    <p class="subtitle">預設全部，負面與重大訊息優先排序；公開版僅列媒體報導，未證實社群訊息不列入。</p>
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-filter="all">全部</button>
-      <button class="tab" data-filter="negative">負面</button>
-      <button class="tab" data-filter="positive">正面</button>
-      <button class="tab" data-filter="neutral">中立</button>
+    <h2>訊息</h2>
+    <div class="seg" id="seg">
+      <button class="active" data-f="all">全部</button>
+      <button data-f="positive">正面</button>
+      <button data-f="negative">負面</button>
+      <button data-f="neutral">中立</button>
     </div>
-    <p class="filter-status" id="filter-status"></p>
     <div id="list"></div>
   </section>
 
-  <footer>
-    口徑說明：監測範圍為台北時間滾動最近 7 日（含今天），
-    篩選與排序一律以報導日期為準，不用收錄日期；
-    查不到報導日期的訊息不列入監測。
-    健康分數基準 80 分，正面每則 +2 分、負面每則 −10 分，75 分以上為綠燈。
-    資料每日 08:00、15:00、18:00、21:00 更新；
-    本頁為靜態快照，資料截至時間見頁首，超過 6 小時未更新會標示提醒。
-    公開版僅呈現燈號、事件與來源，內部判讀與建議動作不在此公開。
-  </footer>
+  <details>
+    <summary>說明</summary>
+    <p>監測冠德建設、根基營造、環球購物中心，滾動近 7 日，以報導日期為準，查不到報導日期者不列入。健康分數基準 80 分，正面每則 +2 分、負面每則 −10 分，75 分以上綠燈；樣本少時僅供參考。分級：觀察為無重大消息，通報為有重大消息（含正面），危機為重大負面。資料每日 08:00、15:00、18:00、21:00 更新，本頁為靜態快照。公開版僅列媒體報導與來源，內部判讀不在此公開。</p>
+  </details>
 </div>
 
 <script>
-const SENT = {positive:'正面', negative:'負面', neutral:'中立'};
-const LIGHT = {green:'綠燈', yellow:'黃燈', red:'紅燈'};
 let mentions = [];
+const fd = d => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]); };
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function fmtDate(d){ const p=d.split('-'); return Number(p[1])+'/'+Number(p[2]); }
-
-function renderList(filter){
+function renderList(f){
+  const rank = m => m.sentiment === 'negative' ? 0 : m.isMajor ? 1 : 2;
+  const items = mentions.filter(m => f === 'all' || m.sentiment === f)
+    .slice().sort((a,b) => rank(a) - rank(b) || b.date.localeCompare(a.date));
   const el = document.getElementById('list');
-  const rank = m => (m.sentiment==='negative'?0:m.isMajor?1:2);
-  const items = mentions.filter(m => filter==='all' || m.sentiment===filter)
-    .slice().sort((a,b)=> rank(a)-rank(b) || b.date.localeCompare(a.date));
-  document.getElementById('filter-status').textContent =
-    '目前篩選：' + (filter==='all'?'全部':SENT[filter]) + '，共 ' + items.length + ' 則（負面與重大優先）';
-  if(!items.length){ el.innerHTML = '<div class="empty">此分類近 7 日無訊息。</div>'; return; }
+  if(!items.length){ el.innerHTML = '<div class="empty">無訊息</div>'; return; }
   el.innerHTML = items.map(m => `
-    <div class="item">
-      <div class="meta">
-        <span>${m.companyName}</span><span>報導 ${fmtDate(m.date)}</span>
-        <span class="tag ${m.sentiment}">${SENT[m.sentiment]}</span>
-        ${m.isMajor ? `<span class="tag major-${m.sentiment}">${m.sentiment==='negative'?'負面重大':m.sentiment==='positive'?'正面重大':'重大'}</span>` : ''}
-        <span>${m.sourceDomain}${m.sourceType==='social' ? '（社群，未經證實）' : ''}</span>
+    <div class="item" onclick="this.classList.toggle('open')">
+      <div class="t">${esc(m.title)}</div>
+      <div class="m">
+        <span>${esc(m.companyName)}</span><span>${fd(m.date)}</span>
+        <span>${esc(m.sourceDomain)}</span>
+        ${m.isMajor ? `<span class="tag ${m.sentiment==='negative'?'mn':'mp'}">${m.sentiment==='negative'?'負面重大':'重大'}</span>` : ''}
       </div>
-      <div style="margin-top:5px"><a href="${m.url}" target="_blank" rel="noopener noreferrer">${m.title}</a></div>
-      <div class="summary">${m.summary || ''}</div>
+      <div class="s">${esc(m.summary)} <a href="${m.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">原文</a></div>
     </div>`).join('');
 }
 
-fetch('data.json', {cache:'no-cache'})
-  .then(r => r.json())
-  .then(d => {
-    const t = new Date(d.updatedAt);
-    const ageH = (Date.now() - t.getTime()) / 3600000;
-    const upd = document.getElementById('updated');
-    upd.innerHTML = '資料截至 ' + t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) + '（台北時間）' +
-      (ageH > 6 ? ' <span class="fresh-stale">・已超過 6 小時未更新</span>' : ' <span class="fresh-ok">・資料新鮮</span>');
-    document.getElementById('conclusion').textContent =
-      (d.conclusion || '集團輿情') + '・更新於 ' +
-      t.toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false});
+fetch('data.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
+  const t = new Date(d.updatedAt);
+  document.getElementById('conclusion').textContent = d.conclusion || '集團輿情';
+  document.getElementById('updated').textContent = '更新於 ' +
+    t.toLocaleTimeString('zh-TW', {timeZone:'Asia/Taipei', hour:'2-digit', minute:'2-digit', hour12:false});
 
-    document.getElementById('health').innerHTML = d.health.map(h => `
-      <div class="company">
-        <div class="name"><span class="dot ${h.light}"></span>${h.name}・${LIGHT[h.light]}</div>
-        <div class="score">${h.score}<small> 分</small></div>
-        <div class="counts">正面 <b>${h.positive}</b>・負面 <b>${h.negative}</b>・中立 <b>${h.neutral}</b>（近 7 日共 ${h.total} 則）</div>
-        <div class="caliber">分數口徑：基準 80 分，正面 +2／則、負面 −10／則，75 分以上綠燈。${h.total<5?'樣本少，僅供參考。':''}</div>
-      </div>`).join('');
+  document.getElementById('health').innerHTML = d.health.map(h => `
+    <div class="company">
+      <div class="dot ${h.light}"></div>
+      <div class="name">${esc(h.name)}</div>
+      <div class="score">${h.score}</div>
+      <div class="counts">正 ${h.positive}・負 ${h.negative}・中 ${h.neutral}</div>
+    </div>`).join('');
 
-    const b = d.briefing;
-    const hasMajorNeg = d.mentions.some(m=>m.isMajor && m.sentiment==='negative');
-    const levelCls = b.level + (b.level==='report' && hasMajorNeg ? ' negative' : '');
-    const levelDef = {observe:'觀察：無重大消息', report:'通報：有重大消息（含正面）', crisis:'危機：重大負面需立即處理'}[b.level] || '';
-    document.getElementById('briefing').innerHTML = `
-      <span class="level ${levelCls}">分級：${b.levelLabel}</span><span class="level-def">${levelDef}</span>
-      <div class="headline">${b.headline}</div>
-      <pre>${b.summary}</pre>`;
+  const b = d.briefing;
+  document.getElementById('briefing').innerHTML = `
+    <span class="level ${b.level}">${esc(b.levelLabel)}</span>
+    <div class="headline">${esc(b.headline)}</div>
+    <p class="brief" id="brief">${esc(b.summary).replace(/\n+/g,' ')}</p>
+    <button class="more" onclick="const p=document.getElementById('brief');p.classList.toggle('open');this.textContent=p.classList.contains('open')?'收起':'展開'">展開</button>`;
 
-    const negTotal = d.trend.reduce((s,x)=>s+x.negative,0);
-    document.getElementById('trend-note').textContent = negTotal===0 ? '近 7 日無負評。' : '近 7 日負評共 '+negTotal+' 則。';
-    const max = Math.max(1, ...d.trend.map(x => Math.max(x.positive, x.negative, x.neutral)));
-    document.getElementById('trend').innerHTML = d.trend.map(x => {
-      const total = x.positive + x.negative + x.neutral;
-      const h = v => Math.max(2, Math.round(v / max * 100));
-      return `<div class="day">
-        <div class="num">${total} 則</div>
-        <div class="bars">
-          <div class="bar pos" style="height:${h(x.positive)}px" title="正面 ${x.positive}"></div>
-          <div class="bar neg" style="height:${h(x.negative)}px" title="負面 ${x.negative}"></div>
-          <div class="bar neu" style="height:${h(x.neutral)}px" title="中立 ${x.neutral}"></div>
-        </div>
-        <div class="lbl">${fmtDate(x.date)}</div>
-      </div>`;
-    }).join('');
+  const max = Math.max(1, ...d.trend.map(x => Math.max(x.positive, x.negative, x.neutral)));
+  document.getElementById('trend').innerHTML = d.trend.map(x => {
+    const h = v => Math.max(2, Math.round(v / max * 88));
+    return `<div class="day"><div class="bars">
+      <div class="bar pos" style="height:${h(x.positive)}px"></div>
+      <div class="bar neg" style="height:${h(x.negative)}px"></div>
+      <div class="bar neu" style="height:${h(x.neutral)}px"></div>
+    </div><div class="lbl">${fd(x.date)}</div></div>`;
+  }).join('');
 
-    mentions = d.mentions;
-    renderList('all');
-  })
-  .catch(() => {
-    document.getElementById('updated').textContent = '資料載入失敗，請稍後重新整理。';
-  });
-
-document.getElementById('tabs').addEventListener('click', e => {
-  const btn = e.target.closest('.tab');
-  if(!btn) return;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  renderList(btn.dataset.filter);
+  mentions = d.mentions;
+  renderList('all');
+}).catch(() => {
+  document.getElementById('conclusion').textContent = '資料載入失敗，請重新整理。';
 });
 
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+document.getElementById('seg').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  document.querySelectorAll('#seg button').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  renderList(btn.dataset.f);
+});
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
