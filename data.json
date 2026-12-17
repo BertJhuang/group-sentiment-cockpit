@@ -1,50 +1,218 @@
 {
-  "briefing": {
-    "date": "2026-12-16",
-    "headline": "環球購物中心結盟JR東日本，今日輿情以重大正面消息為主。",
-    "level": "report",
-    "levelLabel": "通報",
-    "summary": "12月16日報導顯示，環球購物中心與日本JR東日本正式簽訂MOU。\n雙方將朝活化車站商場與共同開發方向合作。\n報導亦提及聯手搶標北車商場，及打造新型態商場。\n冠德建設相關收錄同樣聚焦此一重大結盟消息。\n\n根基營造方面，12月16日有把ESG做進案場的正面報導。\n今日收錄訊息均為正面。\n今日收錄未見負評、工安事故或客訴擴散等危機訊息。"
-  },
+  "conclusion": "今日無負評，央行升息半碼並大幅鬆綁房市管制。",
+  "updatedAt": "2026-12-17T20:54:53+08:00",
+  "today": "2026-12-17",
+  "todayNegativeCount": 0,
   "health": [
     {
       "company": "guande",
       "light": "green",
       "name": "冠德建設",
+      "shortName": "冠德",
+      "score": 100,
+      "positive": 13,
       "negative": 0,
-      "neutral": 0,
-      "positive": 2,
-      "score": 84,
+      "neutral": 1,
       "todayNegative": 0,
-      "total": 2,
-      "shortName": "冠德"
+      "total": 14
     },
     {
       "company": "genji",
       "light": "green",
       "name": "根基營造",
+      "shortName": "根基",
+      "score": 100,
+      "positive": 11,
       "negative": 0,
       "neutral": 1,
-      "positive": 2,
-      "score": 84,
       "todayNegative": 0,
-      "total": 3,
-      "shortName": "根基"
+      "total": 12
     },
     {
       "company": "globalmall",
       "light": "green",
       "name": "環球購物中心",
+      "shortName": "環球",
+      "score": 100,
+      "positive": 13,
       "negative": 0,
-      "neutral": 2,
-      "positive": 5,
-      "score": 90,
+      "neutral": 3,
       "todayNegative": 0,
-      "total": 7,
-      "shortName": "環球"
+      "total": 16
+    }
+  ],
+  "briefing": {
+    "date": "2026-12-17",
+    "headline": "央行政策通報",
+    "level": "report",
+    "levelLabel": "通報",
+    "summary": "・央行升息半碼，結束連10凍。\n・同步鬆綁房市管制：取消第2戶貸款成數上限，豪宅門檻調高1,000萬元。\n・環球與JR東日本合作延續，高雄車站開幕延至2028年，規模1.6萬坪。\n・三家今日負評0則。"
+  },
+  "trend": [
+    {
+      "date": "2026-12-11",
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0
+    },
+    {
+      "date": "2026-12-12",
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0
+    },
+    {
+      "date": "2026-12-13",
+      "positive": 2,
+      "negative": 0,
+      "neutral": 1
+    },
+    {
+      "date": "2026-12-14",
+      "positive": 0,
+      "negative": 0,
+      "neutral": 1
+    },
+    {
+      "date": "2026-12-15",
+      "positive": 2,
+      "negative": 0,
+      "neutral": 1
+    },
+    {
+      "date": "2026-12-16",
+      "positive": 12,
+      "negative": 0,
+      "neutral": 1
+    },
+    {
+      "date": "2026-12-17",
+      "positive": 21,
+      "negative": 0,
+      "neutral": 1
     }
   ],
   "mentions": [
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "www.myhousing.com.tw",
+      "sourceType": "media",
+      "summary": "央行升息半碼並調高豪宅門檻、放寬貸款。",
+      "title": "央行升息半碼、房市管制再放寬！第2戶房貸成數解禁、豪宅線調高千萬元",
+      "url": "https://www.myhousing.com.tw/n/n01/n0103/321053/"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "www.cna.com.tw",
+      "sourceType": "media",
+      "summary": "央行鬆綁房市管制以抵銷升息衝擊。",
+      "title": "房市管制4鬆綁　楊金龍：抵銷升息衝擊、房價再飆漲機率不高",
+      "url": "https://www.cna.com.tw/news/afe/202612170319.aspx"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "money.udn.com",
+      "sourceType": "media",
+      "summary": "央行調高豪宅門檻並放寬房貸成數。",
+      "title": "央行送房市大禮！豪宅門檻睽違12年半調整",
+      "url": "https://money.udn.com/money/story/5621/9946644"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "ec.ltn.com.tw",
+      "sourceType": "media",
+      "summary": "央行取消第二戶貸款上限並放寬成數。",
+      "title": "央行大幅鬆綁房市管制！取消第2戶貸款成數上限、放寬高價住宅門檻",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5675967"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "estate.ltn.com.tw",
+      "sourceType": "media",
+      "summary": "央行升息並取消第二戶房貸成數上限。",
+      "title": "第2戶房貸天花板拆了！央行同步升息半碼、放寬成數",
+      "url": "https://estate.ltn.com.tw/article/29700"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "fnc.ebc.net.tw",
+      "sourceType": "media",
+      "summary": "央行升息半碼同步放寬房市信用管制。",
+      "title": "央行升息半碼！房貸枷鎖竟然鬆了",
+      "url": "https://fnc.ebc.net.tw/fncnews/house/224934"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "v3.mnews.tw",
+      "sourceType": "media",
+      "summary": "央行結束連十凍升息並放寬房貸管制。",
+      "title": "結束「利率連10凍」！央行宣布升息半碼",
+      "url": "https://v3.mnews.tw/story/mm-20261217edi023"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "news.ttv.com.tw",
+      "sourceType": "media",
+      "summary": "央行升息半碼並鬆綁房市信用管制。",
+      "title": "終結十凍！央行理監事會宣布政策利率升半碼",
+      "url": "https://news.ttv.com.tw/news/11512170003100W"
+    },
+    {
+      "companyName": "冠德建設・根基營造",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "央行升息半碼鬆綁房市管制",
+      "sentiment": "positive",
+      "sourceDomain": "focustaiwan.tw",
+      "sourceType": "media",
+      "summary": "央行放寬房市信用管制並調高豪宅線。",
+      "title": "Central bank eases selective credit controls on housing market",
+      "url": "https://focustaiwan.tw/business/202612170022"
+    },
+    {
+      "companyName": "環球購物中心",
+      "date": "2026-12-17",
+      "isMajor": true,
+      "issue": "環球結盟JR東日本",
+      "sentiment": "positive",
+      "sourceDomain": "www.bnext.com.tw",
+      "sourceType": "media",
+      "summary": "高雄車站環球開幕延至2028年，JR東日本助陣，規模1.6萬坪。",
+      "title": "高雄車站環球購物中心何時開幕？延至2028年、JR東日本助陣",
+      "url": "https://www.bnext.com.tw/article/93544/kaohsiung-station-global-mall-jr-east-atre"
+    },
     {
       "companyName": "環球購物中心",
       "date": "2026-12-16",
@@ -63,11 +231,23 @@
       "isMajor": true,
       "issue": "環球結盟JR東日本",
       "sentiment": "positive",
-      "sourceDomain": "v3.mnews.tw",
+      "sourceDomain": "money.udn.com",
       "sourceType": "media",
-      "summary": "環球購物中心與JR東日本簽署合作備忘錄。",
-      "title": "Global Mall結盟日本最強軌道經濟開發商　活化車站商場與共同開發",
-      "url": "https://v3.mnews.tw/story/mm-20261216-10bus-171900"
+      "summary": "環球購物中心與JR東日本台灣簽署合作備忘錄。",
+      "title": "台日軌道經濟強強聯手 環球購物中心與JR東日本台灣商業開發簽署MOU",
+      "url": "https://money.udn.com/money/story/5612/9944149"
+    },
+    {
+      "companyName": "冠德建設",
+      "date": "2026-12-16",
+      "isMajor": true,
+      "issue": "環球購物中心結盟JR東日本",
+      "sentiment": "positive",
+      "sourceDomain": "www.cna.com.tw",
+      "sourceType": "media",
+      "summary": "環球攜手JR東日本旗下業者，高雄車站率先合作。",
+      "title": "環球攜手JR東日本旗下業者　高雄車站率先合作",
+      "url": "https://www.cna.com.tw/news/afe/202612160276.aspx"
     },
     {
       "companyName": "根基營造",
@@ -78,32 +258,20 @@
       "sourceDomain": "www.chinatimes.com",
       "sourceType": "media",
       "summary": "根基營造分享工地永續與減碳實踐。",
-      "title": "根基營造 把ESG做進案場 - 財經",
+      "title": "根基營造 把ESG做進案場",
       "url": "https://www.chinatimes.com/newspapers/20261216000536-260110"
     },
     {
-      "companyName": "冠德建設",
+      "companyName": "環球購物中心",
       "date": "2026-12-16",
-      "isMajor": true,
-      "issue": "環球購物中心結盟JR東日本",
+      "isMajor": false,
+      "issue": "環球會員點數優惠",
       "sentiment": "positive",
       "sourceDomain": "money.udn.com",
       "sourceType": "media",
-      "summary": "環球購物中心與JR東日本簽署合作備忘錄。",
-      "title": "環球購物中心結盟日本 JR 東日本 台日軌道經濟雙雄聯手新型態商場",
-      "url": "https://money.udn.com/money/story/5612/9944085"
-    },
-    {
-      "companyName": "根基營造",
-      "date": "2026-12-16",
-      "isMajor": false,
-      "issue": "根基ESG永續實踐",
-      "sentiment": "positive",
-      "sourceDomain": "www.chinatimes.com",
-      "sourceType": "media",
-      "summary": "根基營造分享低碳工法與繕循環計畫，推動淨零轉型。",
-      "title": "建築業淨零 旺旺中時ESG論壇獻策 - 財經",
-      "url": "https://www.chinatimes.com/newspapers/20261216000528-260110?chdtv"
+      "summary": "環球推出會員點數兌換與抽獎優惠。",
+      "title": "環球購物中心限時四天！會員點數100點換100元",
+      "url": "https://money.udn.com/money/story/122328/9943078"
     },
     {
       "companyName": "環球購物中心",
@@ -114,7 +282,7 @@
       "sourceDomain": "travel.udn.com",
       "sourceType": "media",
       "summary": "新北人稱環球多指中和店引發討論。",
-      "title": "新北人共同默契？他約「環球」吃飯跑錯棚 在地人揭真正地點 | 旅遊 | 聯合新聞網",
+      "title": "新北人共同默契？他約「環球」吃飯跑錯棚",
       "url": "https://travel.udn.com/travel/story/7205/9940981"
     },
     {
@@ -126,81 +294,9 @@
       "sourceDomain": "www.chinatimes.com",
       "sourceType": "media",
       "summary": "新北人稱環球多指中和店引發熱議。",
-      "title": "外地人不解！約「環球」吃飯險跑錯棚 網揭新北人神默契 - 生活",
+      "title": "約「環球」吃飯險跑錯棚 網揭新北人神默契",
       "url": "https://www.chinatimes.com/realtimenews/20261213002593-260405"
-    },
-    {
-      "companyName": "環球購物中心",
-      "date": "2026-12-13",
-      "isMajor": false,
-      "issue": "新北人稱環球指中和店",
-      "sentiment": "positive",
-      "sourceDomain": "ctinews.com",
-      "sourceType": "media",
-      "summary": "網友熱議新北人稱環球多指中和店。",
-      "title": "約環球網友差點跑錯邊！　新北人異口同聲：中和的才叫環球 | 中天新聞網",
-      "url": "https://ctinews.com/news/items/v7x3pA3Knj"
-    },
-    {
-      "companyName": "冠德建設",
-      "date": "2026-12-10",
-      "isMajor": false,
-      "issue": "冠德11月營收公告",
-      "sentiment": "positive",
-      "sourceDomain": "news.cnyes.com",
-      "sourceType": "media",
-      "summary": "冠德11月營收23.56億元，年增28％。",
-      "title": "營收速報  - 冠德(2520)11月營收23.56億元年增率高達28.09％",
-      "url": "https://news.cnyes.com/news/id/6688460"
     }
   ],
-  "today": "2026-12-16",
-  "todayNegativeCount": 0,
-  "trend": [
-    {
-      "date": "2026-12-10",
-      "negative": 0,
-      "neutral": 0,
-      "positive": 1
-    },
-    {
-      "date": "2026-12-11",
-      "negative": 0,
-      "neutral": 0,
-      "positive": 0
-    },
-    {
-      "date": "2026-12-12",
-      "negative": 0,
-      "neutral": 0,
-      "positive": 0
-    },
-    {
-      "date": "2026-12-13",
-      "negative": 0,
-      "neutral": 1,
-      "positive": 2
-    },
-    {
-      "date": "2026-12-14",
-      "negative": 0,
-      "neutral": 1,
-      "positive": 0
-    },
-    {
-      "date": "2026-12-15",
-      "negative": 0,
-      "neutral": 1,
-      "positive": 1
-    },
-    {
-      "date": "2026-12-16",
-      "negative": 0,
-      "neutral": 0,
-      "positive": 5
-    }
-  ],
-  "updatedAt": "2026-12-16T18:18:45+08:00",
-  "publicNote": "公開版僅列媒體報導，未證實社群訊息 3 則不列入清單；燈號與趨勢仍依完整監測口徑計算。",
-  "conclusion": "今日無負評，環球結盟 JR 東日本"
+  "publicNote": "公開版僅列已證實媒體報導，未證實社群訊息不列入清單；燈號與趨勢依完整監測口徑計算。資料時間：2026-12-17 晚間。"
 }
